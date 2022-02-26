@@ -297,6 +297,10 @@ namespace ArtGallery.Data.Migrations
                     b.Property<decimal>("Price")
                         .HasColumnType("money");
 
+                    b.Property<string>("UrlImage")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.HasKey("Id");
 
                     b.HasIndex("ArtGalleryUserId");
@@ -373,9 +377,6 @@ namespace ArtGallery.Data.Migrations
                     b.Property<DateTime?>("ModifiedOn")
                         .HasColumnType("datetime2");
 
-                    b.Property<DateTime>("PublishedDate")
-                        .HasColumnType("datetime2");
-
                     b.Property<string>("Title")
                         .IsRequired()
                         .HasMaxLength(70)
@@ -415,11 +416,11 @@ namespace ArtGallery.Data.Migrations
                         .HasMaxLength(1500)
                         .HasColumnType("nvarchar(1500)");
 
+                    b.Property<int>("ExhibitionHallId")
+                        .HasColumnType("int");
+
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("bit");
-
-                    b.Property<int>("MaxCapacity")
-                        .HasColumnType("int");
 
                     b.Property<DateTime?>("ModifiedOn")
                         .HasColumnType("datetime2");
@@ -432,12 +433,17 @@ namespace ArtGallery.Data.Migrations
                     b.Property<decimal>("Price")
                         .HasColumnType("money");
 
+                    b.Property<int>("TicketType")
+                        .HasColumnType("int");
+
                     b.Property<int>("Type")
                         .HasColumnType("int");
 
                     b.HasKey("Id");
 
                     b.HasIndex("ArtGalleryUserId");
+
+                    b.HasIndex("ExhibitionHallId");
 
                     b.HasIndex("IsDeleted");
 
@@ -483,6 +489,39 @@ namespace ArtGallery.Data.Migrations
                     b.HasIndex("UserId");
 
                     b.ToTable("EventsOrders");
+                });
+
+            modelBuilder.Entity("ArtGallery.Data.Models.ExhibitionHall", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"), 1L, 1);
+
+                    b.Property<int>("Capacity")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreatedOn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("DeletedOn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("ExhibitionHallType")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime?>("ModifiedOn")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("IsDeleted");
+
+                    b.ToTable("ExhibitionHalls");
                 });
 
             modelBuilder.Entity("ArtGallery.Data.Models.FaqEntity", b =>
@@ -801,6 +840,14 @@ namespace ArtGallery.Data.Migrations
                     b.HasOne("ArtGallery.Data.Models.ArtGalleryUser", null)
                         .WithMany("Events")
                         .HasForeignKey("ArtGalleryUserId");
+
+                    b.HasOne("ArtGallery.Data.Models.ExhibitionHall", "ExhibitionHall")
+                        .WithMany()
+                        .HasForeignKey("ExhibitionHallId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("ExhibitionHall");
                 });
 
             modelBuilder.Entity("ArtGallery.Data.Models.EventOrder", b =>
