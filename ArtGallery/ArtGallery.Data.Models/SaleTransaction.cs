@@ -5,9 +5,17 @@
     using System.ComponentModel.DataAnnotations.Schema;
     using ArtGallery.Data.Common.Models;
     using ArtGallery.Data.Models.Enumeration;
+    using static ArtGallery.Common.GlobalConstants.ArtStore;
 
     public class SaleTransaction : BaseDeletableModel<string>
     {
+        public SaleTransaction()
+        {
+            this.Id = Guid.NewGuid().ToString();
+        }
+
+        public DateTime Date { get; set; }
+
         public SaleType SaleType { get; set; }
 
         [Required]
@@ -16,11 +24,11 @@
 
         public ArtGalleryUser User { get; set; }
 
-        [Required]
-        [ForeignKey(nameof(Event))]
-        public string EventId { get; set; }
+        [ForeignKey(nameof(ArtStore))]
+        public int ArtId { get; set; }
 
-        public Event Event { get; set; }
+        [MaxLength(PaintingNameMaxLenth)]
+        public ArtStore PaintingName { get; set; }
 
         [Required]
         public PaymentMethod PaymentMethod { get; set; }
