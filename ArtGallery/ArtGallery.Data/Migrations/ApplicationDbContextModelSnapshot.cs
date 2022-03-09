@@ -301,6 +301,9 @@ namespace ArtGallery.Data.Migrations
                     b.Property<decimal>("Price")
                         .HasColumnType("money");
 
+                    b.Property<decimal>("ShoppingCartId")
+                        .HasColumnType("decimal");
+
                     b.Property<string>("UrlImage")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -308,6 +311,8 @@ namespace ArtGallery.Data.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("IsDeleted");
+
+                    b.HasIndex("ShoppingCartId");
 
                     b.ToTable("Arts");
                 });
@@ -908,6 +913,17 @@ namespace ArtGallery.Data.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("ArtGallery.Data.Models.ArtStore", b =>
+                {
+                    b.HasOne("ArtGallery.Data.Models.ShoppingCart", "ShoppingCart")
+                        .WithMany("Arts")
+                        .HasForeignKey("ShoppingCartId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("ShoppingCart");
+                });
+
             modelBuilder.Entity("ArtGallery.Data.Models.BlogComment", b =>
                 {
                     b.HasOne("ArtGallery.Data.Models.BlogPost", "BlogPost")
@@ -1101,6 +1117,11 @@ namespace ArtGallery.Data.Migrations
             modelBuilder.Entity("ArtGallery.Data.Models.Event", b =>
                 {
                     b.Navigation("EventTickets");
+                });
+
+            modelBuilder.Entity("ArtGallery.Data.Models.ShoppingCart", b =>
+                {
+                    b.Navigation("Arts");
                 });
 #pragma warning restore 612, 618
         }
