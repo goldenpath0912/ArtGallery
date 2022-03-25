@@ -496,7 +496,7 @@ namespace ArtGallery.Data.Migrations
                     b.Property<decimal>("Price")
                         .HasColumnType("money");
 
-                    b.Property<int>("TicketType")
+                    b.Property<int>("TicketSelection")
                         .HasColumnType("int");
 
                     b.Property<int>("Type")
